@@ -1,0 +1,5 @@
+Résultat observé pendant le développement, après passage à 28 × 20 × 10,5 cm.
+Transcription de la sortie du test :
+OK : avance 0.841 m, rotation 1.395 rad, arrêt confirmé.
+
+Enveloppe géométrique calculée (cm) : [28.00000049, 20.0, 10.50000029].

@@ -1,0 +1,1 @@
+OK : flottement z=-0.0137 m ; avance 0.360 m ; recul ; pivot 1.846 rad ; coupure et amortissement.

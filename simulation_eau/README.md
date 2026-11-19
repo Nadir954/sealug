@@ -90,3 +90,11 @@ Le test vérifie la stabilité au repos, l'avance, le recul, la rotation, la cou
 Utilise les paquets déjà installés : ROS 2 Humble, `ros-humble-ros-gz`, `ros-humble-teleop-twist-keyboard`, `python3-yaml` et les systèmes natifs de Gazebo Fortress. Aucun téléchargement de modèle n'est requis. Le monde généré est temporaire ; le journal est dans `simulation_eau/log/simulation.log`.
 
 Références techniques : [Thruster Fortress](https://gazebosim.org/api/gazebo/6/classignition_1_1gazebo_1_1systems_1_1Thruster.html), [Hydrodynamics Fortress](https://gazebosim.org/api/gazebo/6/classignition_1_1gazebo_1_1systems_1_1Hydrodynamics.html), et l'exemple `graded_buoyancy.sdf` fourni avec Gazebo Fortress.
+
+## Pilotage par la brique Xbox
+
+```bash
+./simulation_eau/demarrer.sh --manette
+```
+
+L'adaptateur est isolé dans `pilotage_manette/` et conserve le même contrôleur aquatique. Voir le [guide Xbox](../docs/MANETTE_XBOX.md) et l'[architecture](../docs/ARCHITECTURE.md).

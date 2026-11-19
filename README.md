@@ -1,82 +1,27 @@
-# SEALUG — catamaran sur sol plat
+# SEALUG — simulation de catamaran sous ROS 2
 
-Simulation ROS2 **Humble** / Gazebo **Fortress**, pour Ubuntu 22.04.
-Deux flotteurs bleus, pont, boîtier électronique, caméra décorative et deux propulseurs décoratifs. Les marques rouges indiquent l'avant. Deux roues sans rendu visuel assurent le déplacement différentiel ; une petite bille sans rendu soutient l'avant.
+Projet structuré en trois briques, pour **Ubuntu 22.04, ROS 2 Humble et Gazebo Fortress**. Dimensions du modèle : **28 × 20 × 10,5 cm**.
 
-Le modèle sert à tester les commandes et la logique de navigation. Il ne simule ni eau, ni flottabilité, ni hydrodynamique. La caméra est une forme visuelle, sans flux vidéo.
+| Brique | Rôle | Documentation |
+|---|---|---|
+| `simulation_terre/` | Sol plat et roues cachées ; diagnostic des mouvements | [Guide](simulation_terre/README.md) |
+| `simulation_eau/` | Flottabilité, résistance de l'eau et deux propulseurs | [Guide](simulation_eau/README.md) |
+| `pilotage_manette/` | Pilotage Xbox configurable, réutilisable par les deux modèles | [Guide](pilotage_manette/README.md) |
 
-## Démarrer et piloter dans un seul terminal
-
-Depuis le dossier du dépôt :
-
-```bash
-./scripts/demarrer.sh
-```
-
-Le script compile le paquet, ouvre Gazebo, attend le contrôleur puis lance la télécommande dans le même terminal. Garder ce terminal sélectionné pour piloter.
-
-| Touche | Action |
-|---|---|
-| `i` | Avancer |
-| `,` | Reculer |
-| `j` / `l` | Tourner gauche / droite |
-| `u` / `o` | Avancer en tournant |
-| `k` | Arrêter |
-| `q` / `z` | Augmenter / diminuer les vitesses demandées |
-| Ctrl+C | Fermer le pilotage et la simulation lancée par le script |
-
-Les commandes sont répétées à 10 Hz et reviennent à zéro après 0,6 s sans touche. Le contrôleur coupe sa consigne après 0,5 s sans message. Les limites de vitesse linéaire et angulaire sont désactivées, conformément au réglage demandé ; l'accélération reste limitée. La physique peut devenir irréaliste à des vitesses élevées.
-
-Le domaine ROS `42` et la partition Gazebo `sealug` isolent ce projet de l'ancienne démonstration.
-
-## Dimensions
-
-Dimensions totales : **28 cm de longueur × 20 cm de largeur × 10,5 cm de hauteur**, du sol au sommet du boîtier, propulseurs décoratifs inclus dans la longueur.
-
-Flotteurs : 26 × 5 × 4 cm, entraxe 15 cm ; pont : 18 × 16 × 0,5 cm ; boîtier : 8 × 7 × 5 cm. Les roues cachées ont un rayon de 1,5 cm. La vitesse initiale du clavier est de 0,1 m/s.
-
-Les masses sont des hypothèses pour la simulation (environ 0,94 kg au total), pas des mesures du prototype. Les dimensions sont regroupées dans `config/dimensions.yaml` ; les positions des accessoires sont dans le Xacro. L'entraxe et le rayon sont reportés automatiquement au contrôleur.
-
-## Interfaces ROS2
-
-- `/propulsion/cmd_vel_unstamped` : `geometry_msgs/msg/Twist` (`linear.x` en m/s et `angular.z` en rad/s).
-- `/propulsion/odom` : odométrie simulée.
-- `/joint_states` : positions et vitesses des roues cachées.
-- `/clock` : temps simulé.
-
-La commande différentielle correspond à `v_gauche = v - omega × entraxe / 2` et `v_droite = v + omega × entraxe / 2`. Le contrôleur convertit ensuite ces vitesses en vitesses de rotation des roues. Pour le bateau réel, un autre composant devra convertir les ordres en commandes ESC ; ce dépôt ne pilote aucun matériel.
-
-## Test d'intégration
-
-Avec la simulation ouverte, arrêter temporairement la télécommande avant de lancer le test depuis un deuxième terminal :
+## Lancer depuis la racine
 
 ```bash
-source /opt/ros/humble/setup.bash
-export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=42 IGN_PARTITION=sealug
-python3 scripts/verifier.py
-```
-
-Le test commande une avance et une rotation puis confirme l'arrêt à partir de l'odométrie. Journal du lancement normal : `log/simulation.log`.
-
-## Dépendances
-
-Déjà installées sur le poste préparé : `ros-humble-desktop`, `ros-humble-ros-gz`, `ros-humble-gz-ros2-control`, `ros-humble-ros2-controllers`, `ros-humble-xacro`, `ros-humble-teleop-twist-keyboard`, `python3-colcon-common-extensions` et `python3-yaml`.
-
-## Fichiers
-
-- `urdf/catamaran.urdf.xacro` : géométrie et articulations.
-- `config/dimensions.yaml` : cotes à renseigner.
-- `config/controllers.yaml` : réglages de propulsion.
-- `launch/simulation.launch.py` : lancement du modèle et des contrôleurs.
-- `scripts/demarrer.sh` : simulation et pilotage dans un terminal.
-- `scripts/verifier.py` : test des mouvements.
-
-## Deuxième simulation : eau, flottabilité et propulseurs
-
-Le dossier [`simulation_eau/`](simulation_eau/README.md) contient une version aquatique indépendante, sans roues, avec ses propres paramètres provisoires.
-
-```bash
+# Choisir une commande :
+./simulation_terre/demarrer.sh
+./simulation_terre/demarrer.sh --manette
 ./simulation_eau/demarrer.sh
+./simulation_eau/demarrer.sh --manette
 ```
 
-Les futurs composants se renseignent dans `simulation_eau/parametres.yaml`. La simulation terrestre existante se lance toujours avec `./scripts/demarrer.sh`.
+Le clavier reste le mode par défaut. L'ancienne commande `./scripts/demarrer.sh` reste compatible et lance la version terrestre. Avec Xbox : relâcher puis maintenir LB, utiliser le stick gauche, A pour demander zéro.
+
+## Rapport et reprise par l'équipe
+
+La [documentation complète](docs/README.md) couvre le [rapport technique](docs/RAPPORT_TECHNIQUE.md), l'[installation](docs/INSTALLATION.md), l'[architecture en briques](docs/ARCHITECTURE.md), la [provenance des composants](docs/PROVENANCE.md), les [tests et limites](docs/VALIDATION.md) et le [guide Xbox](docs/MANETTE_XBOX.md).
+
+Les paramètres aquatiques sont provisoires, à remplacer par les données des composants. L'eau est calme : pas encore de houle animée. Les tests physiques terre/eau et les tests ROS synthétiques Xbox ont réussi ; la calibration avec la vraie manette reste à faire. Aucun matériel réel n'est commandé.

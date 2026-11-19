@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
 project(sealug)
 find_package(ament_cmake REQUIRED)
-install(DIRECTORY urdf config launch worlds DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY simulation_terre/urdf simulation_terre/config simulation_terre/launch DESTINATION share/${PROJECT_NAME})
 ament_package()

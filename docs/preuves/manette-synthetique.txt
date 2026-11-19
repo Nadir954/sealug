@@ -1,0 +1,16 @@
+[INFO] [1795098842.230210904] [sealug_pilotage_manette]: Xbox : relâcher LB puis le maintenir ; stick gauche = mouvement ; A = arrêt. Aucun matériel réel commandé.
+OK : aucun mouvement au démarrage
+OK : LB déjà enfoncé au démarrage : désarmé
+OK : avance après relâchement puis maintien de LB
+OK : recul et virage proportionnels
+OK : zone morte du stick
+OK : saturation des axes
+OK : bouton A prioritaire
+OK : A impose un relâchement de LB
+OK : réautorisation explicite
+OK : perte de messages : consigne nulle
+OK : reconnexion avec LB tenu : reste désarmé
+OK : réautorisation après reconnexion
+OK : valeur non finie rejetée
+OK : trame incomplète rejetée
+TEST ADAPTATEUR XBOX : SUCCÈS (messages synthétiques, matériel non validé).
