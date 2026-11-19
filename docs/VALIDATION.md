@@ -118,3 +118,9 @@ Les télécommandes doivent être fermées pendant les tests de mouvement pour �
 | Calibration du modèle d'eau | Non réalisée | Masse, centre de gravité, vitesse stabilisée, ralentissement et virages |
 
 Pour chaque futur essai, consigner la configuration, le commit du dépôt, les conditions et le résultat. Une différence entre la simulation et l'eau réelle devra conduire à identifier les paramètres ou modèles concernés, plutôt qu'à ajuster uniquement les gains de pilotage.
+
+## 7. Reproductibilité après réorganisation
+
+Une copie propre des fichiers versionnés a été extraite avec `git archive`, puis reconstruite avec `colcon build --symlink-install --packages-select sealug`. La construction a réussi sans réutiliser les répertoires `build/` ou `install/` du poste. Le Xacro produit depuis cet overlay propre a également passé `check_urdf`. Cette vérification a permis de retirer une ancienne référence CMake à un dossier `worlds/` vide et non versionné, inutile au projet.
+
+Le lancement indépendant de la brique Xbox a démarré `game_controller_node` et l'adaptateur, sans périphérique connecté. La validation matérielle reste donc distincte de ce contrôle de lancement.

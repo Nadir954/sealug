@@ -1,6 +1,6 @@
 # Documentation technique SEALUG
 
-**Public :** équipe projet et enseignants — niveau master / cycle ingénieur.  
+**Public :** équipe projet et enseignants — niveau master / cycle ingénieur.
 **État décrit :** développement réalisé le 19 novembre 2026, sur Ubuntu 22.04, ROS 2 Humble et Gazebo Fortress.
 
 Cette documentation explique les décisions et donne les moyens de reproduire le travail. Elle distingue les fonctionnalités testées, les hypothèses de simulation et les développements encore à réaliser.
