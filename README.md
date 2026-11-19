@@ -31,7 +31,7 @@ Le domaine ROS `42` et la partition Gazebo `sealug` isolent ce projet de l'ancie
 
 ## Dimensions
 
-Les valeurs dans `config/dimensions.yaml` sont **provisoires** : le texte et le croquis du document partagé ne contiennent pas de cotes finales du bateau.
+Les valeurs dans `config/dimensions.yaml` sont un **exemple choisi pour la simulation**, conformément à la demande : le texte et le croquis du document partagé ne contiennent pas de cotes finales du bateau.
 
 Valeurs initiales : flotteurs de 160 × 26 × 22 cm, entraxe 86 cm (largeur totale des flotteurs 112 cm), pont de 95 × 80 × 7 cm, boîtier de 40 × 34 × 23 cm. Les accessoires décoratifs débordent légèrement de cette enveloppe.
 

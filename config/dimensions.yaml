@@ -1,4 +1,4 @@
-# Cotes PROVISOIRES, en mètres. À remplacer par les mesures du projet.
+# Exemple de dimensions choisi pour la simulation, en mètres. Modifiable selon le prototype.
 hull_length: 1.60
 hull_width: 0.26
 hull_height: 0.22
