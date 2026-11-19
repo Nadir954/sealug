@@ -70,3 +70,13 @@ Déjà installées sur le poste préparé : `ros-humble-desktop`, `ros-humble-ro
 - `launch/simulation.launch.py` : lancement du modèle et des contrôleurs.
 - `scripts/demarrer.sh` : simulation et pilotage dans un terminal.
 - `scripts/verifier.py` : test des mouvements.
+
+## Deuxième simulation : eau, flottabilité et propulseurs
+
+Le dossier [`simulation_eau/`](simulation_eau/README.md) contient une version aquatique indépendante, sans roues, avec ses propres paramètres provisoires.
+
+```bash
+./simulation_eau/demarrer.sh
+```
+
+Les futurs composants se renseignent dans `simulation_eau/parametres.yaml`. La simulation terrestre existante se lance toujours avec `./scripts/demarrer.sh`.

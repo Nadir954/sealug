@@ -1,0 +1,41 @@
+# Hypothèses de simulation ; remplacer plus tard par les composants mesurés.
+# Unités SI : mètres, kilogrammes, secondes, newtons.
+geometry:
+  length: 0.28
+  width: 0.20
+  height: 0.105
+  hull_length: 0.26
+  hull_width: 0.05
+  hull_height: 0.04
+  hull_spacing: 0.15
+mass:
+  total_kg: 0.35
+  propeller_kg: 0.005
+  center_of_mass_m: [0.0, 0.0, 0.025]
+  # Inerties diagonales facultatives ; null = estimation de type boîte.
+  inertia_kg_m2: null
+water:
+  density_kg_m3: 1000.0
+  air_density_kg_m3: 1.225
+  current_m_s: [0.0, 0.0, 0.0]
+thrusters:
+  position_x_m: -0.13
+  position_z_m: 0.01
+  spacing_m: 0.15
+  diameter_m: 0.02
+  thrust_coefficient: 0.004422
+  max_forward_n: 0.5
+  max_reverse_n: 0.5
+  slew_n_per_s: 2.0
+# Amortissements positifs ; le générateur applique la convention négative Gazebo.
+# Approximation constante, non recalculée avec l'immersion.
+drag:
+  linear: [1.0, 2.0, 4.0, 0.02, 0.03, 0.015]
+  quadratic: [2.0, 4.0, 6.0, 0.02, 0.03, 0.02]
+control:
+  linear_gain_n_per_m_s: 2.0
+  yaw_gain_nm_per_rad_s: 0.025
+  command_timeout_s: 0.5
+  feedback_timeout_s: 0.5
+  max_speed_m_s: 0.5
+  max_yaw_rad_s: 2.0
