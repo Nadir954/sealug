@@ -28,4 +28,4 @@ for _ in {1..45}; do
   sleep 1
 done
 if [[ "$READY" != 1 ]]; then tail -50 log/simulation.log; echo 'Contrôleur non prêt.'; exit 1; fi
-ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args   -r cmd_vel:=/propulsion/cmd_vel_unstamped   -p speed:=0.5 -p turn:=0.8 -p repeat_rate:=10.0 -p key_timeout:=0.6
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args   -r cmd_vel:=/propulsion/cmd_vel_unstamped   -p speed:=0.1 -p turn:=0.8 -p repeat_rate:=10.0 -p key_timeout:=0.6

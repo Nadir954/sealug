@@ -1,12 +1,13 @@
-# Exemple de dimensions choisi pour la simulation, en mètres. Modifiable selon le prototype.
-hull_length: 1.60
-hull_width: 0.26
-hull_height: 0.22
-hull_spacing: 0.86  # Distance entre les axes des flotteurs ; largeur totale = spacing + width.
-deck_length: 0.95
-deck_width: 0.80
-deck_thickness: 0.07
-box_length: 0.40
-box_width: 0.34
-box_height: 0.23
-wheel_radius: 0.12
+# Dimensions totales demandées : longueur 0.28 m, largeur 0.20 m, hauteur 0.105 m.
+# Les propulseurs décoratifs sont compris dans la longueur totale.
+hull_length: 0.26
+hull_width: 0.05
+hull_height: 0.04
+hull_spacing: 0.15
+deck_length: 0.18
+deck_width: 0.16
+deck_thickness: 0.005
+box_length: 0.08
+box_width: 0.07
+box_height: 0.05
+wheel_radius: 0.015

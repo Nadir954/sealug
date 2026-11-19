@@ -31,11 +31,11 @@ Le domaine ROS `42` et la partition Gazebo `sealug` isolent ce projet de l'ancie
 
 ## Dimensions
 
-Les valeurs dans `config/dimensions.yaml` sont un **exemple choisi pour la simulation**, conformément à la demande : le texte et le croquis du document partagé ne contiennent pas de cotes finales du bateau.
+Dimensions totales : **28 cm de longueur × 20 cm de largeur × 10,5 cm de hauteur**, du sol au sommet du boîtier, propulseurs décoratifs inclus dans la longueur.
 
-Valeurs initiales : flotteurs de 160 × 26 × 22 cm, entraxe 86 cm (largeur totale des flotteurs 112 cm), pont de 95 × 80 × 7 cm, boîtier de 40 × 34 × 23 cm. Les accessoires décoratifs débordent légèrement de cette enveloppe.
+Flotteurs : 26 × 5 × 4 cm, entraxe 15 cm ; pont : 18 × 16 × 0,5 cm ; boîtier : 8 × 7 × 5 cm. Les roues cachées ont un rayon de 1,5 cm. La vitesse initiale du clavier est de 0,1 m/s.
 
-Modifier ce fichier en **mètres**, puis relancer. L'entraxe et le rayon des roues sont automatiquement reportés dans la configuration du contrôleur. Les masses et les inerties sont des approximations de simulation, pas des mesures du prototype. Après une modification importante des dimensions, il faut aussi adapter les positions des supports et les inerties dans le Xacro.
+Les masses sont des hypothèses pour la simulation (environ 0,94 kg au total), pas des mesures du prototype. Les dimensions sont regroupées dans `config/dimensions.yaml` ; les positions des accessoires sont dans le Xacro. L'entraxe et le rayon sont reportés automatiquement au contrôleur.
 
 ## Interfaces ROS2
 

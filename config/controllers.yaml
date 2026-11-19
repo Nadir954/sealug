@@ -10,8 +10,8 @@ propulsion:
   ros__parameters:
     left_wheel_names: [left_wheel_joint]
     right_wheel_names: [right_wheel_joint]
-    wheel_separation: 0.86
-    wheel_radius: 0.12
+    wheel_separation: 0.15
+    wheel_radius: 0.015
     base_frame_id: base_link
     odom_frame_id: odom
     publish_rate: 50.0
