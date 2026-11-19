@@ -15,7 +15,7 @@ setsid ros2 launch sealug simulation.launch.py > log/simulation.log 2>&1 &
 SIM_PID=$!
 cleanup() {
   trap - EXIT INT TERM
-  kill -INT -- "-$SIM_PID" 2>/dev/null || true
+  python3 "$ROOT/scripts/arreter.py" "$SIM_PID" 2>/dev/null || true
   wait "$SIM_PID" 2>/dev/null || true
 }
 trap cleanup EXIT
