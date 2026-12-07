@@ -58,6 +58,24 @@ Adapter aussi `thrusters.spacing_m`, `position_x_m` et `position_z_m` à la posi
 
 Depuis la racine, relancer avec `./simulation_eau/demarrer.sh` : le monde est régénéré depuis le YAML à chaque lancement. Les tests physiques existants sont calibrés pour les dimensions initiales et peuvent nécessiter une adaptation.
 
+## Résistance de l'eau (frottements)
+
+La simulation aquatique inclut une résistance à l'avancement et aux rotations grâce au plugin **Hydrodynamics** de Gazebo. Lorsque les propulseurs sont coupés, cette résistance dissipe progressivement l'élan du bateau : il ne s'arrête pas instantanément.
+
+Les coefficients se règlent dans la section `drag` de [simulation_eau/parametres.yaml](simulation_eau/parametres.yaml) :
+
+```yaml
+drag:
+  linear: [1.0, 2.0, 4.0, 0.02, 0.03, 0.015]
+  quadratic: [2.0, 4.0, 6.0, 0.02, 0.03, 0.02]
+```
+
+Chaque liste contient six coefficients, dans cet ordre : **translation avant/arrière (x), latérale (y), verticale (z), roulis, tangage, lacet**. `linear` donne une résistance proportionnelle à la vitesse ; `quadratic` donne une résistance proportionnelle au carré de la vitesse, opposée au mouvement. Les vitesses de translation sont relatives au courant défini par `water.current_m_s` (nul par défaut).
+
+Utiliser des coefficients positifs ou nuls : le générateur applique automatiquement les signes attendus par Gazebo. Augmenter un coefficient renforce la résistance sur l'axe concerné ; par exemple, les premiers éléments règlent le freinage en ligne droite et les sixièmes le freinage en rotation autour de l'axe vertical. Arrêter puis relancer avec `./simulation_eau/demarrer.sh` pour appliquer les changements.
+
+Ces valeurs sont des hypothèses à calibrer par essais. Elles restent constantes : elles ne sont pas recalculées selon la surface immergée ou les dimensions du bateau. Le modèle représente un amortissement simplifié, sans simulation détaillée de l'écoulement ni des vagues. Voir aussi le [guide aquatique](simulation_eau/README.md).
+
 ## Rapport et reprise par l'équipe
 
 La [documentation complète](docs/README.md) couvre le [rapport technique](docs/RAPPORT_TECHNIQUE.md), l'[installation](docs/INSTALLATION.md), l'[architecture en briques](docs/ARCHITECTURE.md), la [provenance des composants](docs/PROVENANCE.md), les [tests et limites](docs/VALIDATION.md) et le [guide Xbox](docs/MANETTE_XBOX.md).
