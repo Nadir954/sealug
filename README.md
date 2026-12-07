@@ -20,6 +20,44 @@ Projet structuré en trois briques, pour **Ubuntu 22.04, ROS 2 Humble et Gazebo 
 
 Le clavier reste le mode par défaut. L'ancienne commande `./scripts/demarrer.sh` reste compatible et lance la version terrestre. Avec Xbox : relâcher puis maintenir LB, utiliser le stick gauche, A pour demander zéro.
 
+## Modifier les dimensions du modèle
+
+Les cotes sont en **mètres** : `0.30` correspond à 30 cm. Les versions terre et eau ont des configurations indépendantes ; modifier les deux fichiers pour conserver le même gabarit dans les deux simulations. Arrêter la simulation avant de modifier les paramètres, puis la relancer.
+
+### Version terrestre
+
+Modifier [simulation_terre/config/dimensions.yaml](simulation_terre/config/dimensions.yaml) :
+
+| Paramètres | Dimensions concernées |
+|---|---|
+| `hull_length`, `hull_width`, `hull_height` | Longueur, largeur et hauteur de chaque flotteur |
+| `hull_spacing` | Distance entre les axes des deux flotteurs ; largeur extérieure = `hull_spacing + hull_width` |
+| `deck_length`, `deck_width`, `deck_thickness` | Longueur, largeur et épaisseur du pont |
+| `box_length`, `box_width`, `box_height` | Dimensions du boîtier |
+| `wheel_radius` | Rayon des roues cachées utilisées pour le déplacement |
+
+Toutes les valeurs doivent être strictement positives. L'entraxe des roues et leur rayon sont transmis automatiquement au contrôleur au lancement. Par exemple, pour une largeur extérieure de 24 cm avec des flotteurs de 5 cm, régler `hull_spacing: 0.19` et `hull_width: 0.05`.
+
+Les positions verticales du pont et du boîtier, ainsi que certains accessoires, sont fixées dans [simulation_terre/urdf/catamaran.urdf.xacro](simulation_terre/urdf/catamaran.urdf.xacro). Les ajuster aussi si les nouvelles cotes créent des chevauchements ou des espaces. Les masses et les inerties de ce modèle ne sont pas recalculées automatiquement.
+
+Depuis la racine, relancer avec `./simulation_terre/demarrer.sh` : le script reconstruit le paquet avant le lancement.
+
+### Version aquatique
+
+Modifier le groupe `geometry` dans [simulation_eau/parametres.yaml](simulation_eau/parametres.yaml) : `length`, `width`, `height` définissent l'enveloppe du bateau ; `hull_length`, `hull_width`, `hull_height` et `hull_spacing` définissent les flotteurs. Le pont et le boîtier sont dimensionnés automatiquement à partir de ces valeurs.
+
+Respecter les contraintes du générateur :
+
+- Toutes les dimensions sont strictement positives.
+- `width = hull_spacing + hull_width` et `hull_spacing > hull_width`.
+- `hull_length < length` et `hull_height < 0.7 × height`.
+
+Pour le même exemple de largeur de 24 cm, régler `geometry.width: 0.24` et `geometry.hull_spacing: 0.19`, en conservant `geometry.hull_width: 0.05` (modifier les clés dans le groupe YAML existant).
+
+Adapter aussi `thrusters.spacing_m`, `position_x_m` et `position_z_m` à la position souhaitée des propulseurs. Mettre à jour la masse chargée (`mass.total_kg`), le centre de gravité et les inerties si nécessaire ; `mass.inertia_kg_m2: null` active une estimation automatique. Le volume des flotteurs change leur capacité de flottabilité ; le générateur signale si leur capacité seule ne suffit pas à porter la masse indiquée. Les coefficients de résistance de l'eau restent à ajuster aux nouvelles dimensions.
+
+Depuis la racine, relancer avec `./simulation_eau/demarrer.sh` : le monde est régénéré depuis le YAML à chaque lancement. Les tests physiques existants sont calibrés pour les dimensions initiales et peuvent nécessiter une adaptation.
+
 ## Rapport et reprise par l'équipe
 
 La [documentation complète](docs/README.md) couvre le [rapport technique](docs/RAPPORT_TECHNIQUE.md), l'[installation](docs/INSTALLATION.md), l'[architecture en briques](docs/ARCHITECTURE.md), la [provenance des composants](docs/PROVENANCE.md), les [tests et limites](docs/VALIDATION.md) et le [guide Xbox](docs/MANETTE_XBOX.md).
