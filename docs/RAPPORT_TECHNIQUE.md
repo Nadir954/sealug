@@ -111,6 +111,8 @@ La première représentation par de longs volumes de collision a produit une ass
 
 Le système `Hydrodynamics` applique une résistance linéaire et quadratique sur les six axes. Les coefficients sont saisis comme valeurs positives dans le YAML puis convertis à la convention utilisée par le plugin. Ils sont provisoires et constants : nous ne recalculons pas la surface mouillée à chaque immersion. Les termes de masse ajoutée sont actuellement nuls. Le courant configurable vaut zéro par défaut.
 
+**Sens des hélices :** avec une paire d'hélices à pas opposés (gauche/droite), les deux hélices tournent en sens inverses l'une de l'autre pour avancer, tout en poussant toutes les deux le bateau vers l'avant. Pour reculer, chacune inverse son sens de rotation. Les sens se comparent depuis le même point de vue. Cette description concerne le montage à hélices contrarotatives ; le modèle actuel applique les poussées en newtons et ne représente pas la géométrie du pas des pales.
+
 Chaque système `Thruster` reçoit une poussée en newtons. Les deux forces déplacent le modèle et créent un couple de lacet lorsqu'elles diffèrent. La rotation visible des hélices est calculée à partir de la force et des paramètres du plugin. Nous ne simulons pas l'écoulement autour des pales ni la chaîne électrique ESC/batterie.
 
 La différence entre les deux versions devient alors observable : sur l'eau, couper la poussée n'annule pas immédiatement la vitesse. Le bateau conserve son élan, puis la résistance hydrodynamique le ralentit. Ce comportement est distinct du délai de réception des commandes.

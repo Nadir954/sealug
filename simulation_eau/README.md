@@ -33,6 +33,8 @@ Modifier `simulation_eau/parametres.yaml`, puis relancer la simulation.
 
 La masse totale inclut les deux petites masses des hélices. L'inertie automatique représente approximativement le corps principal ; on peut renseigner ses trois valeurs diagonales explicitement. Une batterie différente change la masse et son emplacement peut changer le centre de gravité.
 
+**Sens des hélices :** avec une paire d'hélices à pas opposés (gauche/droite), les deux hélices tournent en sens inverses l'une de l'autre pour avancer, tout en poussant toutes les deux le bateau vers l'avant. Pour reculer, chacune inverse son sens de rotation. Les sens se comparent depuis le même point de vue. Cette description concerne le montage à hélices contrarotatives ; le modèle actuel applique les poussées en newtons et ne représente pas la géométrie du pas des pales.
+
 Le plugin reçoit des **forces en newtons** ; le coefficient d'hélice sert ici à calculer sa rotation visuelle à partir de la force. Cette version ne simule pas les PWM, les ESC, la consommation, les tensions ni la décharge d'une batterie. La poussée limite doit être réglée d'après des mesures ou une fiche de propulseur adaptée à la tension utilisée ; la puissance électrique seule ne suffit pas.
 
 ## Modèle physique et limites
