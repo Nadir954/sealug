@@ -2,7 +2,7 @@
 
 Deuxième simulation indépendante, dans le même dépôt. Aucun moteur réel n'est commandé. Le modèle utilise deux propulseurs Gazebo, la flottabilité à l'interface eau/air et un amortissement hydrodynamique, sans roues cachées.
 
-## Démarrage dans un seul terminal
+## Démarrage avec deux terminaux
 
 Depuis la racine du dépôt :
 
@@ -10,7 +10,7 @@ Depuis la racine du dépôt :
 ./simulation_eau/demarrer.sh
 ```
 
-Gazebo s'ouvre puis le clavier devient actif dans ce terminal. Marques rouges = avant. `i` avance, `,` recule, `j` / `l` pivotent, `u` / `o` avancent en tournant, `k` coupe les poussées, `q` / `z` modifient la consigne. Ctrl+C ferme cette session.
+Gazebo s'ouvre puis un deuxième terminal affiche les commandes (GNOME Terminal ou xterm requis). Garder ce deuxième terminal sélectionné pour piloter. Marques rouges = avant. `i` avance, `,` recule, `j` / `l` pivotent, `u` / `o` avancent en tournant, `k` coupe les poussées, `q` / `z` modifient la consigne. Ctrl+C dans le premier terminal ou la fermeture du deuxième ferme cette session.
 
 **Dans l'eau, couper les poussées n'arrête pas instantanément le bateau** : la résistance de l'eau dissipe progressivement son élan. La commande revient à zéro après 0,4 s sans touche ; le contrôleur coupe aussi les poussées après 0,5 s sans commande ou sans odométrie récente.
 
@@ -83,7 +83,8 @@ Le test vérifie la stabilité au repos, l'avance, le recul, la rotation, la cou
 - `generer_monde.py` : génère le SDF depuis le YAML, avec validation des paramètres.
 - `controle_propulseurs.py` : nœud ROS 2 de commande des propulseurs.
 - `simulation.launch.py` : Gazebo, pont ROS/Gazebo et contrôleur.
-- `demarrer.sh` : simulation et télécommande dans un terminal.
+- `demarrer.sh` : simulation et ouverture du terminal de pilotage séparé.
+- `piloter.sh` : environnement ROS et télécommande du deuxième terminal.
 - `parametres.yaml` : configuration physique et commande.
 - `verifier.py` : test d'intégration physique.
 

@@ -5,7 +5,7 @@ Deux flotteurs bleus, pont, boîtier électronique, caméra décorative et deux 
 
 Le modèle sert à tester les commandes et la logique de navigation. Il ne simule ni eau, ni flottabilité, ni hydrodynamique. La caméra est une forme visuelle, sans flux vidéo.
 
-## Démarrer et piloter dans un seul terminal
+## Démarrer avec deux terminaux
 
 Depuis le dossier du dépôt :
 
@@ -13,7 +13,7 @@ Depuis le dossier du dépôt :
 ./simulation_terre/demarrer.sh
 ```
 
-Le script compile le paquet, ouvre Gazebo, attend le contrôleur puis lance la télécommande dans le même terminal. Garder ce terminal sélectionné pour piloter.
+Le script compile le paquet, ouvre Gazebo, attend le contrôleur puis ouvre un deuxième terminal pour la télécommande (GNOME Terminal ou xterm requis). Garder ce deuxième terminal sélectionné pour piloter. Le premier supervise la simulation ; Ctrl+C dans le premier ou la fermeture du deuxième arrête la session.
 
 | Touche | Action |
 |---|---|
@@ -68,7 +68,8 @@ Déjà installées sur le poste préparé : `ros-humble-desktop`, `ros-humble-ro
 - `config/dimensions.yaml` : cotes à renseigner.
 - `config/controllers.yaml` : réglages de propulsion.
 - `launch/simulation.launch.py` : lancement du modèle et des contrôleurs.
-- `demarrer.sh` : simulation et pilotage dans un terminal.
+- `demarrer.sh` : simulation et ouverture du terminal de pilotage séparé.
+- `piloter.sh` : environnement ROS et télécommande du deuxième terminal.
 - `verifier.py` : test des mouvements.
 
 
