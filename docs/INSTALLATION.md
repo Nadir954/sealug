@@ -16,6 +16,20 @@ Pendant la préparation du poste d'origine, APT a annoncé environ 447 Mo de té
 
 ## 2. Configurer le dépôt ROS 2
 
+### Installation automatisée
+
+Depuis la racine du dépôt, sur Ubuntu 22.04 x86-64 :
+
+```bash
+./scripts/installer.sh
+```
+
+Lancer avec votre utilisateur habituel, sans préfixer la commande par `sudo` : le script le demande pour les opérations système. Il configure le dépôt ROS officiel si nécessaire, installe les dépendances terre/eau/manette et `xterm`, initialise rosdep et vérifie la présence des paquets ROS et de Gazebo. Il peut être relancé après correction d'une erreur ; il ne modifie pas `~/.bashrc`, ne compile pas le projet et ne lance pas de simulation. Les outils de formation optionnels de la section 3 ne sont pas inclus.
+
+En cas d'erreur APT liée aux dépôts du poste, le script s'arrête : voir la section 8 pour le diagnostic. La procédure manuelle équivalente suit ci-dessous.
+
+### Installation manuelle
+
 Cette étape nécessite un compte autorisé à utiliser `sudo`. Le mot de passe est saisi dans le terminal ; il n'est pas écrit dans les scripts ni dans Git.
 
 Sur un poste Ubuntu 22.04 avec des dépôts APT fonctionnels :

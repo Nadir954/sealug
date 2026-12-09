@@ -48,7 +48,8 @@ class PilotageManette(Node):
             self.armed=True;self.target=Twist();return
         if not self.armed:self.target=Twist();return
         self.target=Twist()
-        self.target.linear.x=self.axis(a)*c['sign_forward']*c['max_linear_m_s']
+        # Le stick arrière coupe l'avance ; aucune consigne de recul.
+        self.target.linear.x=max(0.0,self.axis(a)*c['sign_forward'])*c['max_linear_m_s']
         self.target.angular.z=self.axis(b)*c['sign_turn']*c['max_angular_rad_s']
 
     def tick(self):

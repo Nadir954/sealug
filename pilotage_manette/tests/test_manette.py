@@ -9,12 +9,15 @@ import subprocess
 import sys
 import time
 import rclpy
+import yaml
 from sensor_msgs.msg import Joy
 from geometry_msgs.msg import Twist
 
 
 def main():
     root=Path(__file__).resolve().parents[1]
+    config=yaml.safe_load((root/'config/manette_xbox.yaml').read_text())
+    speed=config['max_linear_m_s'];turn=config['max_angular_rad_s']
     process=subprocess.Popen([sys.executable,str(root/'scripts/pilotage_manette.py'),
         '--config',str(root/'config/manette_xbox.yaml'),'--topic','/sealug/test_manette_cmd'])
     rclpy.init();node=rclpy.create_node('test_manette_synthetique');samples=[]
@@ -37,16 +40,17 @@ def main():
     try:
         run(2);check(0,0,'aucun mouvement au démarrage')
         run(.25,[0.,1.],True);check(0,0,'LB déjà enfoncé au démarrage : désarmé')
-        run(.2,[0.,0.]);run(.25,[0.,1.],True);check(.15,0,'avance après relâchement puis maintien de LB')
-        run(.25,[1.,-1.],True);check(-.15,.8,'recul et virage proportionnels')
+        run(.2,[0.,0.]);run(.25,[0.,1.],True);check(speed,0,'avance après relâchement puis maintien de LB')
+        run(.25,[0.,-1.],True);check(0,0,'marche arrière bloquée')
+        run(.25,[1.,-1.],True);check(0,turn,'marche arrière bloquée et virage conservé')
         run(.25,[.05,.05],True);check(0,0,'zone morte du stick')
-        run(.25,[0.,2.],True);check(.15,0,'saturation des axes')
+        run(.25,[0.,2.],True);check(speed,0,'saturation des axes')
         run(.25,[0.,1.],True,True);check(0,0,'bouton A prioritaire')
         run(.25,[0.,1.],True);check(0,0,'A impose un relâchement de LB')
-        run(.2,[0.,0.]);run(.25,[0.,1.],True);check(.15,0,'réautorisation explicite')
+        run(.2,[0.,0.]);run(.25,[0.,1.],True);check(speed,0,'réautorisation explicite')
         run(.55);check(0,0,'perte de messages : consigne nulle')
         run(.25,[0.,1.],True);check(0,0,'reconnexion avec LB tenu : reste désarmé')
-        run(.2,[0.,0.]);run(.25,[0.,1.],True);check(.15,0,'réautorisation après reconnexion')
+        run(.2,[0.,0.]);run(.25,[0.,1.],True);check(speed,0,'réautorisation après reconnexion')
         run(.25,[0.,float('nan')],True);check(0,0,'valeur non finie rejetée')
         run(.25,[0.,1.],True,malformed=True);check(0,0,'trame incomplète rejetée')
         print('TEST ADAPTATEUR XBOX : SUCCÈS (messages synthétiques, matériel non validé).')

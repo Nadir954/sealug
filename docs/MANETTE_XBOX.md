@@ -10,7 +10,8 @@ L'adaptateur a été testé avec des messages `Joy` synthétiques. Aucune manett
 
 | Entrée Xbox | Fonction |
 |---|---|
-| Stick gauche vers l'avant / l'arrière | Avancer / reculer proportionnellement |
+| Stick gauche vers l'avant | Avancer proportionnellement |
+| Stick gauche vers l'arrière | Avance nulle (marche arrière bloquée) |
 | Stick gauche vers la gauche / la droite | Tourner proportionnellement |
 | LB maintenu | Autoriser l'envoi d'une consigne de mouvement |
 | LB relâché | Demander zéro |
@@ -119,7 +120,7 @@ Puis observer ce topic depuis un autre terminal configuré dans le même domaine
 
 ## 7. Essai matériel à consigner
 
-Pour la première validation avec la vraie manette, relever le modèle, le mode USB/Bluetooth, l'identifiant SDL et la date. Confirmer : absence de mouvement au démarrage, autorisation par LB, avant/arrière, rotation gauche/droite, neutralité du stick, relâchement de LB, arrêt A et comportement après déconnexion/reconnexion.
+Pour la première validation avec la vraie manette, relever le modèle, le mode USB/Bluetooth, l'identifiant SDL et la date. Confirmer : absence de mouvement au démarrage, autorisation par LB, avance et blocage du recul, rotation gauche/droite, neutralité du stick, relâchement de LB, arrêt A et comportement après déconnexion/reconnexion.
 
 Ces observations ne sont pas encore renseignées : elles doivent être réalisées avec le matériel. En particulier, le test synthétique démontre le fonctionnement du délai en absence de messages, mais ne démontre pas à lui seul le comportement exact du pilote lors d'une perte radio Bluetooth.
 

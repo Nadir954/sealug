@@ -10,6 +10,14 @@ Projet structuré en trois briques, pour **Ubuntu 22.04, ROS 2 Humble et Gazebo 
 
 ## Lancer depuis la racine
 
+Sur un nouveau poste **Ubuntu 22.04 x86-64**, installer d'abord les dépendances :
+
+```bash
+./scripts/installer.sh
+```
+
+Le script demande `sudo` pour installer ROS 2 Humble, Gazebo Fortress et les dépendances terre/eau/manette. Il ne lance pas la simulation. Voir le [guide d'installation](docs/INSTALLATION.md) pour la procédure détaillée.
+
 ```bash
 # Choisir une commande :
 ./simulation_terre/demarrer.sh
